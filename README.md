@@ -1,100 +1,19 @@
-# PomeFi
+# PomeFi 🍈
 
-PomeFi 是一个 A 股单标的 Stock Wiki MVP。当前页面包含 5 张卡：
+*Pomelo + Finance*
 
-- `summary`
-- `entity_info`
-- `timeline`
-- `watch_calendar`
-- `relationship`
+2026 年初，我想做一款可爱的金融应用。名字里的 Pome 取自柚子（Pomelo），和 Finance 拼在一起，就有了 PomeFi。
 
-## 先安装
+## 一页能讲清一家公司吗？
 
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+最早的想法是接入不同的大语言模型，把分散的金融数据和人的观点整理成一张信息卡。
 
-## 环境变量
+我最想看到的一张图，是把人们对一家公司的评论标在股价曲线上。沿着时间轴往回看，在股价开始上涨之前，大家相信什么？等到股价跌了，同一批人又怎么解释？把观点放回它出现的那一天，读起来就很不一样。
 
-项目默认从根目录 `.env` 读取配置。最少需要：
+## 最后做到了哪一步
 
-```env
-KIMI_API_KEY="..."
-KIMI_BASE_URL="https://api.moonshot.cn/v1"
-KIMI_MODEL="kimi-k2.5"
-```
+我用 Streamlit 做了一个 A 股个股百科原型，接入 Kimi 和 AkShare，把单页拆成五张卡片，分别展示公司基本信息、财务与经营摘要、关键事件时间线、未来关注日历和公司关系图谱。股价与观点叠加的图仍是当时的设想。
 
-## 启动前端
+如今做类似产品的人已经很多了。如果再做一次，我会从头开始。这个仓库保留在这里，记录我第一次尝试把个股研究做得轻松一点的想法。
 
-```bash
-./scripts/run_app.sh
-```
-
-等价命令：
-
-```bash
-/Users/hujiawei/Documents/PomeFiDemo/venv/bin/python -m streamlit run /Users/hujiawei/Documents/PomeFiDemo/app.py
-```
-
-页面里可以开启“使用本地 Fixture 调试”：
-
-- 开启后，前端直接读取 `debug_outputs/stock_wiki/*.json`
-- 适合修 UI，不受 live timeout 干扰
-
-## 单卡调试
-
-先在这个文件里手动指定当前目标股票：
-
-```json
-// config/target_stock.json
-{
-  "symbol": "300750",
-  "company_name": "宁德时代"
-}
-```
-
-每张卡都可以单独跑，并把结果写到 `debug_outputs/stock_wiki/`：
-
-```bash
-python scripts/debug_summary_card.py
-python scripts/debug_entity_info_card.py
-python scripts/debug_timeline_card.py
-python scripts/debug_watch_calendar_card.py
-python scripts/debug_relationship_card.py
-```
-
-说明：
-
-- 五个单卡脚本都会读取 `config/target_stock.json`
-- 前端默认读取合并后的 `timeline.json`
-- `timeline.akshare.json` 和 `timeline.kimi.json` 只是调试拆分文件
-
-## Live Probe
-
-验证整条主链路：
-
-```bash
-python scripts/probe_stock_wiki.py
-python scripts/probe_moonshot_sdk.py
-```
-
-验证 AkShare 最小链路：
-
-```bash
-python scripts/mvp_akshare_300750.py
-python scripts/probe_akshare_spot_mvp.py --symbol 300750
-```
-
-## 测试
-
-```bash
-pytest -q
-```
-
-## 文档
-
-- [PRD_v0.6.4_c_review.md](/Users/hujiawei/Documents/PomeFiDemo/docs/PRD_v0.6.4_c_review.md)
-- [Kimi_API_Usage_Guide_v1.md](/Users/hujiawei/Documents/PomeFiDemo/docs/Kimi_API_Usage_Guide_v1.md)
-- [stock.md](/Users/hujiawei/Documents/PomeFiDemo/docs/stock.md)
+2026 年春 · 个人产品实验 · 已停止维护
